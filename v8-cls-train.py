@@ -132,7 +132,7 @@ def rename_and_cleanup_models(results_save_dir, final_accuracy):
         return
     
     # 文件命名前缀
-    NEW_PREFIX = "Top-1-"
+    NEW_PREFIX = "Top1-"
 
     accuracy_str = f"{final_accuracy:.2f}%".replace('.', '_')
     best_pt = os.path.join(weights_dir, 'best.pt')
@@ -326,7 +326,7 @@ def main():
             cache=False,
             amp=True,
             #训练增强
-            augment=True,
+            # augment=True,
             fliplr=0.5,      # 水平翻转
             degrees=15.0,    # 旋转15度
             shear=2.5,       # 剪切2.5度
